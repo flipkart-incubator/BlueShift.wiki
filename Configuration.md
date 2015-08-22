@@ -3,94 +3,107 @@
 This section defines the core batch properties.
 
 *"batchName": "H3_Test_01"
+
 BatchName defines a unique name for your distributed copy batch, a 64bit hash id is generated using murmur3 hash from this batch name which is used internally to represent this batch. It is recommended to use different batch names for different file sets.
 
 *"numWorkers": 10,
+
 NumWorkders defines the number of map workers that will be launched, the input file set is distributed evenly to all the workers to maximize the total transfer size per mapper.
 
 *"ignoreException": true,
+
 This property specifies if the transfer job should continue if there are any failures in individual file transfers.
 
 *"statusPath": "/tmp/mdcp",
+
 This property specifies the base path were all batch state, config and reports will be written to. This will be the hdfs location on the cluster where the transfer job is being run.
 
 *"stateManagerType": "HDFS",
+
 This property specifies the Statemanager type to be used in this batch transfer, it can be either HDFS or MYSQL, If mysql is chosen as the statemanager then the db configuration has to be defined, this is described in the sections below,
 
 ## **Source Config**
 
-   "path": "/tmp/raj",
+This section defines the Source configuration,
 
-   "includeListFile": "/home/soundararajan.velu/includes.list",
+*"path": "/tmp/raj",
 
-   "excludeListFile": "/home/soundararajan.velu/excludes.list",
+*"includeListFile": "/home/soundararajan.velu/includes.list",
 
-   "includeRegEx": "",
+*"excludeListFile": "/home/soundararajan.velu/excludes.list",
 
-   "excludeRegEx": "",
+*"includeRegEx": "",
 
-   "startTS": 0,
+*"excludeRegEx": "",
 
-   "endTS": 0,
+*"startTS": 0,
 
-   "minFilesize": 0,
+*"endTS": 0,
 
-   "maxFilesize": -1,
+*"minFilesize": 0,
 
-   "deleteSource": false,
+*"maxFilesize": -1,
 
-   "ignoreEmptyFiles": false,
+*"deleteSource": false,
+
+*"ignoreEmptyFiles": false,
    
-   "transformSource": false,
+*"transformSource": false,
 
-   "compressionThreshold": 0,
+*"compressionThreshold": 0,
 
-   "customSourceImplClass": "",
+*"customSourceImplClass": "",
 
-   "connectionConfig": 
+*"connectionConfig": 
 
 ## **Sink Config**
 
-   "path": "/tmp/raja",
+This Section defines the Sink or Destination configuration,
 
-   "compressionCodec": "snappy",
+*"path": "/tmp/raja",
 
-   "useCompression": false,
+*"compressionCodec": "snappy",
 
-   "overwriteFiles": true,
+*"useCompression": false,
 
-   "append": false,
+*"overwriteFiles": true,
 
-   "customSinkImplClass": "",
+*"append": false,
 
-   "connectionConfig": 
+*"customSinkImplClass": "",
 
-## **Connection Config**
-
-     "type": "WEBHDFS",
-
-     "securityType": "SIMPLE",
-
-     "host": "test2.flipkart.com",
-
-     "port": 50070,
-
-     "connectionParams": "",
-
-     "userName": "test-user",
-
-     "userPassword": "test-user",
-
-     "keyFile": ""
+*"connectionConfig": 
 
 ## **Connection Config**
 
-   "dbConnectionURL": "jdbc:mysql://testdb.flipkart.com:3306/dcm?autoReconnect=true",
+This section defines the Connection configuration for source and sink.
 
-   "dbDriver": "com.mysql.jdbc.Driver",
+*"type": "WEBHDFS",
 
-   "dbUserName": "dcm",
+*"securityType": "SIMPLE",
 
-   "dbUserPassword": "dcm",
+*"host": "test2.flipkart.com",
 
-   "dbDialect": "org.hibernate.dialect.MySQL5Dialect"
+*"port": 50070,
+
+*"connectionParams": "",
+
+*"userName": "test-user",
+
+*"userPassword": "test-user",
+
+*"keyFile": ""
+
+## **DB State Manager Config**
+
+This section defines the Database State Manager configuration, if Mysql was used as the State Manger for t he batch.
+
+*"dbConnectionURL": "jdbc:mysql://testdb.flipkart.com:3306/dcm?autoReconnect=true",
+
+*"dbDriver": "com.mysql.jdbc.Driver",
+
+*"dbUserName": "dcm",
+
+*"dbUserPassword": "dcm",
+
+*"dbDialect": "org.hibernate.dialect.MySQL5Dialect"
