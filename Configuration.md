@@ -1,18 +1,23 @@
-{
-/*
-* batchName defines a unique name for your distributed copy batch, a 64bit hash id is generated using murmur3 hash from this batch name which is used internally to represent this batch.
-*/
- "batchName": "H3\_Test\_01",
+## **Core Batch Config**
 
- "numWorkers": 10,
+This section defines the core batch properties.
 
- "ignoreException": true,
+*"batchName": "H3_Test_01"
+BatchName defines a unique name for your distributed copy batch, a 64bit hash id is generated using murmur3 hash from this batch name which is used internally to represent this batch. It is recommended to use different batch names for different file sets.
 
- "statusPath": "/tmp/mdcp",
- 
- "stateManagerType": "HDFS",
+*"numWorkers": 10,
+NumWorkders defines the number of map workers that will be launched, the input file set is distributed evenly to all the workers to maximize the total transfer size per mapper.
 
- "sourceConfig": {
+*"ignoreException": true,
+This property specifies if the transfer job should continue if there are any failures in individual file transfers.
+
+*"statusPath": "/tmp/mdcp",
+This property specifies the base path were all batch state, config and reports will be written to. This will be the hdfs location on the cluster where the transfer job is being run.
+
+*"stateManagerType": "HDFS",
+This property specifies the Statemanager type to be used in this batch transfer, it can be either HDFS or MYSQL, If mysql is chosen as the statemanager then the db configuration has to be defined, this is described in the sections below,
+
+## **Source Config**
 
    "path": "/tmp/raj",
 
@@ -42,29 +47,9 @@
 
    "customSourceImplClass": "",
 
-   "connectionConfig": {
+   "connectionConfig": 
 
-     "type": "HDFS",
-
-     "securityType": "SIMPLE",
-
-     "host": "test.flipkart.com",
-
-     "port": 8020,
-
-     "connectionParams": "",
-
-     "userName": "test-user",
-
-     "userPassword": "test-user",
-
-     "keyFile": ""
-
-   }
-
- },
-
- "sinkConfig": {
+## **Sink Config**
 
    "path": "/tmp/raja",
 
@@ -78,7 +63,9 @@
 
    "customSinkImplClass": "",
 
-   "connectionConfig": {
+   "connectionConfig": 
+
+## **Connection Config**
 
      "type": "WEBHDFS",
 
@@ -96,11 +83,7 @@
 
      "keyFile": ""
 
-   }
-
- },
-
- "dbConfig": {
+## **Connection Config**
 
    "dbConnectionURL": "jdbc:mysql://testdb.flipkart.com:3306/dcm?autoReconnect=true",
 
@@ -111,7 +94,3 @@
    "dbUserPassword": "dcm",
 
    "dbDialect": "org.hibernate.dialect.MySQL5Dialect"
-
- }
-
-}
