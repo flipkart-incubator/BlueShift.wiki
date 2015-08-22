@@ -46,6 +46,8 @@ Blueshift is configured via a configuration json file, There are 4 main sections
 
 Refer to the configuration page for details on the different config options available.
 
+https://github.com/flipkart-incubator/blueshift/wiki/Configuration
+
 ## **Use-Cases**
 
 Following are some of the usecases and the configs to be used.
