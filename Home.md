@@ -1,7 +1,7 @@
 # **Flipkart Blueshift** - A Hadoop Data Mover Project!
 
 # Overview
-Flipkart Blueshift is a reliable data migration tool for Hadoop ecosystem, Comes packed with some elegant features missing in traditional migration tools like DistCP,
+Flipkart Blueshift is a reliable data migration tool for Hadoop ecosystem, Comes packed with some elegant features missing in traditional migration tools like DistCP.
 
 - Migration across clusters (secured and unsecured)
 - On the fly compression, where source data is compressed over the wire, (this can benefit only when the job is run from the source cluster)
@@ -23,7 +23,7 @@ Flipkart Blueshift is a reliable data migration tool for Hadoop ecosystem, Comes
 - Option to ignore exceptions and continue processing and report state to status file and the state db.
 - Support for various other filters like include/exclude file lists, include/exclude file patterns etc..
 
-Upcoming Features,
+*Upcoming Features:*
 
 - Support for other protocols like kafka, cassandra, Databases etc...
 - On the fly compression irrespective of job execution location.
@@ -40,10 +40,10 @@ Upcoming Features,
 
 Blueshift is configured via a configuration json file, There are 4 main sections that needs to be configured,
 
-- Batch Config - This defines the batch properties.
-- Source Config - This defines the Source configuration with connection and protocol details to access the source.
-- Sink Config - This defines the destination Sink configuration with connection properties to access the destination.
-- Statestore DB Config - This defines the database details that will be used as a statestore.
+- *Batch Config* - This defines the batch properties.
+- *Source Config* - This defines the Source configuration with connection and protocol details to access the source.
+- *Sink Config* - This defines the destination Sink configuration with connection properties to access the destination.
+- *Statestore DB Config* - This defines the database details that will be used as a statestore.
 
 Refer to the configuration page for details on the different config options available.
 
@@ -62,25 +62,25 @@ Following are some of the usecases and the configs to be used.
 
 ## **Download**
 
-The tool can be downloaded from,
+The tool can be downloaded from:
 
 https://github.com/flipkart-incubator/blueshift
 
 
 ## **Build and Run**
 
-Step 1: Clone the project to your local,
+Step 1: Clone the project to your local:
 
-git clone https://github.com/flipkart-incubator/blueshift.git
+    git clone https://github.com/flipkart-incubator/blueshift.git
 
-Step 2: Build the project, switch to the cloned project directory and execute
+Step 2: Build the project, switch to the cloned project directory and execute:
 
-mvn clean install -DskipTests
+    mvn clean install -DskipTests
 
-Step 3: Copy the newly created jar to your gateways and run the below command, 
+Step 3: Copy the newly created jar to your gateways and run the below command: 
 
-hadoop jar blueshift.jar -Pdriver.json
+    hadoop jar blueshift.jar -Pdriver.json
 
 ## **Contact**
 
-Blueshift is owned and maintained by Flipkart Data Platform Infra Team,
+Blueshift is owned and maintained by Flipkart Data Platform Infra Team.
